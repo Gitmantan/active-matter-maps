@@ -559,6 +559,7 @@ function sloucitMeshe(koren) {
     p.meshe = slijMeshe(p.meshe, p.obj); p.meshe.forEach((m) => { m.userData.polozka = p; });
   }
   const zbyle = polozky.filter((p) => !globalni(p)); polozky.length = 0; polozky.push(...zbyle, ...nove);
+  koren.updateMatrixWorld(true);
   console.log("sloučení meshí:", pred, "→", polozky.reduce((n, p) => n + p.meshe.length, 0));
 }
 
