@@ -289,6 +289,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 const BARVY = {
   "stavba": "#8d9196", "dveře": "#4a90d9", "schody a žebříky": "#f08c2e", "elektro": "#e5c33b", "stroje": "#3fb27f",
@@ -400,7 +401,12 @@ const CTI_LS = (k) => { try { return localStorage.getItem(k); } catch (e) { retu
 // ---------- scéna ----------
 const kontejner = document.getElementById("scena");
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));   // výkon (uživatel 2026-12-13: sekalo se)
+// kreslit jen když se něco mění (dřív se scéna i minimapa kreslily neustále)
+let kreslit = 3;
+const prekresli = () => { kreslit = Math.max(kreslit, 3); };
+for (const ev of ["pointerdown", "pointerup", "wheel", "keydown", "input", "change", "click", "resize"])
+  addEventListener(ev, prekresli, { passive: true, capture: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;   // jako Blender (AgX): méně „vybělené“ barvy
 renderer.toneMappingExposure = 1.0;
@@ -426,7 +432,7 @@ controls.screenSpacePanning = true;
 
 function velikost() {
   const w = kontejner.clientWidth, h = kontejner.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+  prekresli(); renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
   const a = w / Math.max(h, 1); ortho.left = -H0 * a; ortho.right = H0 * a; ortho.top = H0; ortho.bottom = -H0;
   ortho.updateProjectionMatrix();
 }
@@ -434,7 +440,7 @@ new ResizeObserver(velikost).observe(kontejner);
 
 // ---------- data ----------
 const polozky = [];            // { obj, jmeno, kategorie, patro, asset, box, meshe:[], li }
-window.__polozky = polozky;    // pro kontrolu v konzoli
+window.__polozky = polozky; window.__renderer = renderer; window.__scene = scene; window.__kamera = () => aktivni;    // pro kontrolu v konzoli
 let rezim = "solid", vybrana = null, pruhledne = CTI_LS("dam_pruhledne") === "1";
 // uživatel 2026-12-10: v seznamu, kategoriích, na minimapě a pro klik JEN popsaná (pojmenovaná) místa; zbytek je kulisa
 const vybratelna = (p) => p.pojm;
@@ -534,6 +540,69 @@ const SKUPINY = MAPA.skupiny, PODSKUPINY = MAPA.podskupiny || [];
 const PALETA = ["#4aa3ff", "#ff9f1c", "#3fd08a", "#d77bff", "#ffe14d", "#4fe0e6", "#b8e05c", "#ff8fc8", "#c9a27a", "#9aa7ff"];
 function skupinaMista(p) { for (const [re, n] of SKUPINY) if (re.test(p.jmeno)) return n; return p.jmeno; }
 
+// ---------- výkon (uživatel 2026-12-13: „na webu se to seká“) ----------
+// Model má ~10 000 samostatných meshí = ~10 000 příkazů pro grafiku na snímek. Sloučení:
+//  1) položky bez popisku, které se mění jen s patrem (stavba, nábytek…; ne dveře, ne barvy schodů) → jeden celek na
+//     (patro, kategorie, základ řezu) a materiál,
+//  2) popsaná místa, dveře a barvy schodů zůstávají samostatně, jen jejich vnitřní meshe se slijí podle materiálu.
+function slijMeshe(meshe, rodic) {
+  rodic.updateMatrixWorld(true);
+  const inv = rodic.matrixWorld.clone().invert(), skup = new Map();
+  for (const m of meshe) {
+    const g = m.geometry, attrs = Object.keys(g.attributes).filter((a) => ["position", "normal", "uv"].includes(a)).sort();
+    const k = m.userData.puvodni.uuid + "|" + attrs.join(",") + "|" + (g.index ? 1 : 0);
+    if (!skup.has(k)) skup.set(k, { mat: m.userData.puvodni, attrs, list: [] });
+    skup.get(k).list.push(m);
+  }
+  const vysledek = [];
+  for (const { mat, attrs, list } of skup.values()) {
+    const geos = list.map((m) => {
+      m.updateWorldMatrix(true, false);
+      const mat4 = inv.clone().multiply(m.matrixWorld), g = new THREE.BufferGeometry();
+      for (const a of attrs) g.setAttribute(a, m.geometry.attributes[a].clone());
+      if (m.geometry.index) g.setIndex(m.geometry.index.clone());
+      g.applyMatrix4(mat4);
+      if (mat4.determinant() < 0) {                                    // zrcadlený objekt → otočit pořadí vrcholů trojúhelníků
+        if (g.index) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; } }
+        else for (const a of attrs) { const at = g.attributes[a], n = at.itemSize, arr = at.array;
+          for (let i = 0; i < at.count; i += 3) for (let c = 0; c < n; c++) { const t = arr[(i + 1) * n + c]; arr[(i + 1) * n + c] = arr[(i + 2) * n + c]; arr[(i + 2) * n + c] = t; } }
+      }
+      return g;
+    });
+    const sl = geos.length === 1 ? geos[0] : mergeGeometries(geos, false);
+    if (!sl) { list.forEach((m) => vysledek.push(m)); continue; }            // nejde sloučit → nechat původní
+    const nm = new THREE.Mesh(sl, mat); nm.userData.puvodni = mat; rodic.add(nm); vysledek.push(nm);
+    for (const m of list) m.parent && m.parent.remove(m);
+  }
+  return vysledek;
+}
+function sloucitMeshe(koren) {
+  const pred = polozky.reduce((n, p) => n + p.meshe.length, 0);
+  const globalni = (p) => !p.pojm && p.kategorie !== "dveře" && !p.prepinac;
+  const skup = new Map();
+  for (const p of polozky.filter(globalni)) {
+    const k = p.patro + "|" + p.kategorie + "|" + p.zaklad;
+    if (!skup.has(k)) skup.set(k, []);
+    skup.get(k).push(p);
+  }
+  const nove = [];
+  for (const ps of skup.values()) {
+    const g = new THREE.Group(); g.name = "slouceno"; koren.add(g);
+    const box = new THREE.Box3(); ps.forEach((p) => box.union(p.box));
+    const q = { obj: g, jmeno: "", kategorie: ps[0].kategorie, patro: ps[0].patro, asset: "", meshe: [], pojm: false, prepinac: "",
+                obrazky: [], zaklad: ps[0].zaklad, box };
+    q.meshe = slijMeshe(ps.flatMap((p) => p.meshe), g);
+    q.meshe.forEach((m) => { m.userData.polozka = q; });
+    ps.forEach((p) => p.obj.parent && p.obj.parent.remove(p.obj));
+    nove.push(q);
+  }
+  for (const p of polozky.filter((p) => !globalni(p))) if (p.meshe.length > 1) {
+    p.meshe = slijMeshe(p.meshe, p.obj); p.meshe.forEach((m) => { m.userData.polozka = p; });
+  }
+  const zbyle = polozky.filter((p) => !globalni(p)); polozky.length = 0; polozky.push(...zbyle, ...nove);
+  console.log("sloučení meshí:", pred, "→", polozky.reduce((n, p) => n + p.meshe.length, 0));
+}
+
 new GLTFLoader().load(MAPA.slozka + MAPA.model + "?v=" + Date.now(), (gltf) => {
   scene.add(gltf.scene);
   const projdi = (o) => {
@@ -590,6 +659,7 @@ new GLTFLoader().load(MAPA.slozka + MAPA.model + "?v=" + Date.now(), (gltf) => {
       z = Math.max(z, b.min.y);
     p.zaklad = Math.round(z * 10) / 10;
   }
+  sloucitMeshe(gltf.scene);
   const geo = new THREE.BoxGeometry(1, 1, 1);
   for (const p of pojm) {
     p.obrysGeo = obrysObjektu(p.obj);
@@ -689,6 +759,7 @@ function prekryv(mat) {                    // kopie materiálu kreslená přes o
   return mat.userData.prekryv;
 }
 function pouzij() {
+  prekresli();
   const q = document.getElementById("hledat").value.trim().toLowerCase();
   const seznam = document.getElementById("seznam"); seznam.innerHTML = "";
   const radit = [];
@@ -903,7 +974,8 @@ document.getElementById("prepnout").onclick = () => document.getElementById("pan
 
 // ---------- smyčka ----------
 renderer.setAnimationLoop(() => {
-  if (animace) {
+  let zmena = false;
+  if (animace) { zmena = true;
     animace.t = Math.min(1, animace.t + 0.06);
     const k = 1 - Math.pow(1 - animace.t, 3);
     aktivni.position.lerpVectors(animace.od, animace.doP, k); controls.target.lerpVectors(animace.odT, animace.doT, k);
@@ -914,7 +986,10 @@ renderer.setAnimationLoop(() => {
   // blízká rovina roste se vzdáleností, jinak se plochy 4 mm nad podlahou „perou“ s podlahou
   if (aktivni === camera) { const n = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) / 150, 0.05, 5);
     if (Math.abs(n - camera.near) > 0.002) { camera.near = n; camera.updateProjectionMatrix(); } }
-  controls.update(); renderer.render(scene, aktivni);
+  if (controls.update()) zmena = true;                                         // tlumený pohyb kamery doběhne
+  if (!zmena && kreslit <= 0) return;
+  kreslit = Math.max(0, kreslit - 1);
+  renderer.render(scene, aktivni);
   kresliMapu();
 });
 // ---------- 2D minimapa (obrázek 2D mapy z modelu, všechna patra vedle sebe) ----------
