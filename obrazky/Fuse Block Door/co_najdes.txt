@@ -1,0 +1,9 @@
+PBS-4 Suppressor
+PBS-1 Suppressor
+TGP-A Suppressor
+Scope PU 3.5x magn.
+Scope 1P78 2.8x magn.
+PK-AV Collimator
+1P63 Collimator
+Scope PSO Marksman 4.0x magn.
+Scope PSO AK 4.0x magn.
