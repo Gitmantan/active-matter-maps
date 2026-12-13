@@ -21,7 +21,7 @@
   #panel h1 { font-size: 17px; margin: 0 0 2px; }
   #panel .pod { color: var(--tlumeny); font-size: 12px; }
   #mapy { display: flex; gap: 4px; margin-bottom: 10px; }
-  #mapy #jazyk { flex: 0 0 auto; padding: 6px 9px; }   /* CZ/EN – jen u uživatele v počítači */
+  #mapy #jazyk { flex: 0 0 auto; padding: 6px 9px; }
   #mapy .tl { flex: 1; text-align: center; text-decoration: none; padding: 6px 8px; font-size: 13px; font-weight: 600; }
   #zalozky { display: flex; gap: 4px; padding: 0 16px 8px; }
   #zalozky .tl { flex: 1; padding: 6px 8px; font-size: 13px; }
@@ -107,11 +107,9 @@
     background: #0008; border-radius: 4px; padding: 0 3px; }
   #infoFoto figcaption { font-size: 11px; color: var(--tlumeny); margin-top: 2px; line-height: 1.25; overflow: hidden;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  /* popis.txt ve složce místa (uživatel 2026-12-13: má být vidět, že je to poznámka, ne podnadpis) */
   #infoPoznamka { display: none; margin: 0 0 10px; padding: 7px 10px; background: #2a2d33; border: 1px solid var(--okraj);
     border-left: 3px solid var(--akcent); border-radius: 6px; }
   #infoPoznamka.ukaz { display: block; }
-  /* co_najdes.txt (uživatel 2026-12-13): seznam věcí, co na místě (téměř) zaručeně najdeš – každý řádek = položka */
   #infoNajdes { display: none; margin: 0 0 10px; padding: 7px 10px; background: #2a2d33; border: 1px solid var(--okraj);
     border-left: 3px solid #4caf7a; border-radius: 6px; }
   #infoNajdes.ukaz { display: block; }
@@ -132,7 +130,7 @@
   #lupaZavrit { position: absolute; top: 12px; right: 16px; font-size: 22px; color: #fff; background: #0008; border: 0;
     border-radius: 8px; width: 40px; height: 40px; cursor: pointer; }
   .polozka .foto { color: var(--tlumeny); font-size: 11px; white-space: nowrap; }
-  #seznam.bezDetailu .foto, #seznam.bezDetailu .pt { display: none; }   /* uživatel 2026-12-13: možnost schovat počet fotek a patro */
+  #seznam.bezDetailu .foto, #seznam.bezDetailu .pt { display: none; }
   a.tl { text-decoration: none; display: inline-block; }
   #lupa { position: fixed; inset: 0; background: #000d; display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; }
   #lupa.ukaz { display: flex; }
@@ -296,16 +294,12 @@ const BARVY = {
   "nábytek": "#b07b4f", "bedny a zásoby": "#a6763d", "překážky": "#d9483b", "portál": "#c8e6ff", "zábradlí": "#6fbf4a",
   "vybavení": "#9b6fd6", "místa s klíči": "#ffd21f"
 };
-// ---------- jazyk (uživatel 2026-12-13: zveřejnit jen anglicky, česky nechat pro sebe) ----------
-// Zveřejněná stránka je vždy anglicky. Přepínač CZ/EN je vidět jen u uživatele v počítači (localhost).
 const MISTNI = ["localhost", "127.0.0.1", "", "[::1]"].includes(location.hostname) || location.protocol === "file:";
 const JAZYK = MISTNI && (() => { try { return localStorage.getItem("dam_jazyk"); } catch (e) { return null; } })() === "cs" ? "cs" : "en";
 const EN = {
-  // mapy a záhlaví
   "Přehrada": "Dam", "Bunker": "Bunker", "Přehrada – mapa": "Dam – map", "Bunker – mapa": "Bunker – map",
   "Fanouškovský model přehrady": "Fan-made model of the dam", "Fanouškovský model podzemního bunkru": "Fan-made model of the underground bunker",
   "Mapa": "Map", "? Nápověda": "? Help",
-  // nápověda
   "Jak na to": "How to use it", "Vyber místo": "Select a place", "v seznamu vlevo (záložka Mapa)": "in the list on the left (Map tab)",
   "Model se k němu": "The view", "přiblíží": "zooms in", "a obrys se zvýrazní červeně – i přes zdi": "on it and its outline turns red – even through walls",
   "V okně vpravo jsou": "The panel on the right shows", "fotky ze hry": "in-game screenshots", "– klikni a zvětši": "– click to enlarge",
@@ -324,7 +318,6 @@ const EN = {
   "vlevo dole, klik = přesun pohledu; jde skrýt": "bottom left; click = move the view; can be hidden",
   "Patra a světlo": "Floors and lighting", "Patra": "Floors", "která patra ukázat, „Zaměřit“ = pohled na celé patro": "which floors to show; “Focus” = view the whole floor",
   "Jas": "Brightness", "když je model moc tmavý nebo světlý": "if the model is too dark or too bright", "Stínování": "Shading", "víc = výraznější tvary": "more = stronger shapes",
-  // panel
   "Zobrazení": "Display", "Schované věci nechat vidět jako šedé duchy": "Show hidden things as grey ghosts",
   "Když v Patrech odškrtneš patro nebo něco hledáš, věci, které tím schováš, buď úplně zmizí (nezaškrtnuto), nebo zůstanou vidět jako šedí průsvitní duchové, abys věděl, kde jsou (zaškrtnuto)":
     "When you untick a floor or search for something, the things that get hidden either disappear completely (unticked) or stay visible as grey see-through ghosts so you still know where they are (ticked)",
@@ -344,7 +337,6 @@ const EN = {
   "Předchozí (←)": "Previous (←)", "Další (→)": "Next (→)", "Zavřít (Esc)": "Close (Esc)", "Fotky": "Photos",
   "Ostatní místa": "Other places", "Zatím žádné popsané místo.": "No labelled places yet.", "Nic neodpovídá filtru.": "Nothing matches the filter.",
   "Model se nepodařilo načíst": "The model could not be loaded", "Spusť stránku přes spustit.bat.": "Open the page through spustit.bat.",
-  // patra, skupiny
   "přízemí": "Ground floor", "1. patro": "1st floor", "2. patro": "2nd floor", "nadzemní patra": "Upper floors",
   "Schody": "Stairs", "Vstupy": "Entrances", "Panel": "Panel",
 };
@@ -362,30 +354,25 @@ function prelozStranku() {
   });
 }
 prelozStranku();
-if (MISTNI) {                                        // přepínač jazyka jen u uživatele v počítači
+if (MISTNI) {
   const b = document.createElement("button"); b.className = "tl"; b.id = "jazyk"; b.textContent = JAZYK === "en" ? "CZ" : "EN";
   b.title = JAZYK === "en" ? "Přepnout do češtiny (jen u tebe v počítači)" : "Switch to English (the published page is always English)";
   b.onclick = () => { try { localStorage.setItem("dam_jazyk", JAZYK === "en" ? "cs" : "en"); } catch (e) {} location.reload(); };
   document.getElementById("mapy").appendChild(b);
 }
 
-// jeden web pro obě mapy (uživatel 2026-12-12: „Dam a Labs v jednom webu, ať se to neliší“) – přepínač nahoře, ?mapa=bunker
-// každá mapa má svůj model, 2D mapu a složku fotek (bunkr Labs v podsložce bunker/), všechno ostatní je společné
+const CESTY = { obrazky: "images/", popis: "note.txt", najdes: "findings.txt", modelDam: "dam_map.glb", modelBunker: "bunker_map.glb", mapaJson: "map.json", mapaPng: "map.png" };
 const MAPY = {
-  dam: { nadpis: "Přehrada – mapa", pod: "Fanouškovský model přehrady", slozka: "", model: "dam_mapa.glb",
+  dam: { nadpis: "Přehrada – mapa", pod: "Fanouškovský model přehrady", slozka: "", model: CESTY.modelDam,
          patra: ["přízemí", "1. patro", "2. patro"], rez: true,
          skupiny: [[/fuse block/i, "Fuse Block"], [/actuator board door/i, "Actuator Board Doors"], [/west storage door/i, "West Storage Doors"]] },
-  bunker: { nadpis: "Bunker – mapa", pod: "Fanouškovský model podzemního bunkru", slozka: "bunker/", model: "bunker_mapa.glb",
+  bunker: { nadpis: "Bunker – mapa", pod: "Fanouškovský model podzemního bunkru", slozka: "bunker/", model: CESTY.modelBunker,
           patra: ["přízemí", "nadzemní patra"], rez: true,
-          // uživatel 2026-12-12: KBG-MN věci spolu, sejfy spolu, vstupy do bunkru spolu
-          // uživatel 2026-12-12: KBG-MN celé ve skupině Safe jako podskupina; Turn on device for safe patří pod Safe with bunker south entrance key
           podskupiny: [[/^kbg-mn capacitor box$/i, "KBG-MN safe"],[/^power device for safe$/i, "Safe with bunker south entrance key"]],
           skupiny: [[/kbg-mn/i, "Safe"], [/safe/i, "Safe"],
                     [/^(north-western dome|south-eastern dome|south bunker|restaurant|central dome bunker|main greenhouse entrance)$/i, T("Vstupy")],
                     [/^(schody|stairs) \d+[a-h]?$/i, T("Schody")]] },
 };
-// přepínání map přes #bunker / #prehrada (uživatel 2026-12-13: po přepnutí chyběla nová volba – prohlížeč měl starou kopii
-// stránky uloženou zvlášť pro ?mapa=bunker); stránka je teď pro obě mapy jedna adresa, staré odkazy ?mapa=bunker fungují dál
 const MAPA_ID = ["bunker", "labs"].includes(location.hash.slice(1) || new URLSearchParams(location.search).get("mapa")) ? "bunker" : "dam";
 if (location.search.includes("mapa=")) history.replaceState(null, "", location.pathname + "#" + (MAPA_ID === "bunker" ? "bunker" : "dam"));
 addEventListener("hashchange", () => location.reload());
@@ -398,34 +385,30 @@ const PATRA = MAPA.patra;
 const ZMENA_LS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const CTI_LS = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
-// ---------- scéna ----------
 const kontejner = document.getElementById("scena");
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));   // výkon (uživatel 2026-12-13: sekalo se)
-// kreslit jen když se něco mění (dřív se scéna i minimapa kreslily neustále)
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 let kreslit = 3;
 const prekresli = () => { kreslit = Math.max(kreslit, 3); };
 for (const ev of ["pointerdown", "pointerup", "wheel", "keydown", "input", "change", "click", "resize"])
   addEventListener(ev, prekresli, { passive: true, capture: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;   // jako Blender (AgX): méně „vybělené“ barvy
+renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 kontejner.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#3a3c40");
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 3000);
 scene.add(camera);
-// světlo jako „Solid“ v Blenderu: měkké shora + světlo od kamery (osvětlí to, na co se díváš)
 scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3d42, 1.0));
 const odKamery = new THREE.DirectionalLight(0xffffff, 1.3);
 odKamery.position.set(0.3, 0.6, 1); camera.add(odKamery);
-// 2,5D a pohled shora: pravoúhlá kamera (bez perspektivy), H0 = polovina viditelné výšky při zoomu 1
 const H0 = 60;
 const ortho = new THREE.OrthographicCamera(-H0, H0, H0, -H0, 0.1, 5000);
 scene.add(ortho);
 const odKamery2 = new THREE.DirectionalLight(0xffffff, 1.3); odKamery2.position.set(0.3, 0.6, 1); ortho.add(odKamery2);
 let aktivni = camera, rezimKam = "3d";
-const NAKLON_25D = THREE.MathUtils.degToRad(50);      // odklon od svislice v 2,5D
+const NAKLON_25D = THREE.MathUtils.degToRad(50);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.12;
 controls.screenSpacePanning = true;
@@ -438,24 +421,17 @@ function velikost() {
 }
 new ResizeObserver(velikost).observe(kontejner);
 
-// ---------- data ----------
-const polozky = [];            // { obj, jmeno, kategorie, patro, asset, box, meshe:[], li }
-window.__polozky = polozky; window.__renderer = renderer; window.__scene = scene; window.__kamera = () => aktivni;    // pro kontrolu v konzoli
+const polozky = [];
+window.__polozky = polozky; window.__renderer = renderer; window.__scene = scene; window.__kamera = () => aktivni;
 let rezim = "solid", vybrana = null, pruhledne = CTI_LS("dam_pruhledne") === "1";
-// uživatel 2026-12-10: v seznamu, kategoriích, na minimapě a pro klik JEN popsaná (pojmenovaná) místa; zbytek je kulisa
 const vybratelna = (p) => p.pojm;
 const zavreneSkup = new Set();
 const zapnutaPatra = new Set(PATRA), zapnuteKat = new Set(Object.keys(BARVY));
 const materialKat = {};
 for (const [k, c] of Object.entries(BARVY)) materialKat[k] = new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
 const duch = new THREE.MeshStandardMaterial({ color: "#9aa0a6", transparent: true, opacity: 0.07, depthWrite: false });
-// ---------- půdorys: vodorovný řez + značky dveří (uživatel 2026-12-03: „v pohledu shora nejde vidět, kde jsou dveře“) ----------
-// řez po patrech (uživatel 2026-12-13: obě mapy stejné možnosti) – bunkr má patra v různých výškách, proto rovina řezu
-// = podlaha patra (p.zaklad) + výška řezu; každé patro má svou rovinu, materiály se pro řez klonují (cache)
 renderer.localClippingEnabled = true;
 const rovinyRezu = new Map(), klipCache = new Map();
-// uživatel 2026-12-13: „při snižování výšky půdorysu jen stěny, ne assety“ – assety se řežou vždy pevně ve 2,8 m nad podlahou
-// (nábytek celý, plošiny/stropní věci nezakryjí, co je pod nimi), stavba podle posuvníku výšky
 const REZ_ASSETY = 2.8;
 function rovinaRezu(zaklad, asset) {
   const k = zaklad + "|" + (asset ? 1 : 0);
@@ -466,9 +442,6 @@ function klipMat(mat, zaklad, asset) {
   const k = mat.uuid + "|" + zaklad + "|" + (asset ? 1 : 0);
   if (!klipCache.has(k)) {
     const c = mat.clone(); c.clippingPlanes = [rovinaRezu(zaklad, asset)];
-    // cihlová zeď u Fuse Block v řezu „blbla“: do uříznutého tělesa je vidět a jeho vnitřní spodek leží přesně na podlaze
-    // (problikávání) → vnitřek uříznutého assetu = tmavá výplň řezu 2 cm nad podlahou (hloubka orto 0,1–5000 m: 0.000004 ≈ 2 cm). Jen assety – stavba má skořepiny
-    // s otočenými plochami (zčernaly by podlahy).
     if (asset) {
       c.side = THREE.DoubleSide;
       c.onBeforeCompile = (sh) => {
@@ -480,38 +453,33 @@ function klipMat(mat, zaklad, asset) {
   }
   return klipCache.get(k);
 }
-// výkres: 2D mapa (zdi černé, dveře v barvách mapy) položená do výšky řezu; ostatní barvy mapy průhledné
 const vykres = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
   new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.5, depthWrite: false, depthTest: false, toneMapped: false }));
 vykres.visible = false; vykres.renderOrder = 8; scene.add(vykres);
-const PRUHLEDNE = ["128,128,128", "255,255,255", "255,128,0", "0,160,255"];        // pozadí, podlaha, otvor, schody
+const PRUHLEDNE = ["128,128,128", "255,255,255", "255,128,0", "0,160,255"];
 function pripravVykres(img, pr) {
   const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
   const x = c.getContext("2d"); x.drawImage(img, 0, 0);
   const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
-  // jen zdi (černé); barvy dveří z mapy pryč – v půdorysu se značí jen popsaná místa (uživatel 2026-12-10)
   for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] > 60) a[i + 3] = 0;
   x.putImageData(d, 0, 0);
   const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   vykres.material.map = t; vykres.material.needsUpdate = true;
   const w = c.width / pr.PX_NA_M, h = c.height / pr.PX_NA_M;
-  vykres.scale.set(w, 1, h); vykres.position.set(pr.X0 + w / 2, 0, -(pr.Y1 - h / 2));     // three Z = −Blender y
+  vykres.scale.set(w, 1, h); vykres.position.set(pr.X0 + w / 2, 0, -(pr.Y1 - h / 2));
 }
-const DVERE_TYPY = [                                    // barvy stejné jako dveře ve 2D mapě
+const DVERE_TYPY = [
   ["Dvere_tunel_hlavni", "#ffc90e", "hlavní tunel"], ["Dvere_mrizove", "#3f48cc", "mřížové"], ["Dvere_drevene", "#b97a57", "dřevěné"],
   ["Plechove_dvere_jednokridle", "#880015", "plechové jednokřídlé"], ["Dvere_kovove_s_kolem", "#c8bfe7", "kovové s kolem"],
   ["Plechove_dvoje_dvere", "#ffaec9", "plechové dvojité"], ["", "#4a90d9", "ostatní dveře"]];
 const typDveri = (p) => DVERE_TYPY.find(([k]) => (p.asset + " " + p.obj.name + " " + p.jmeno).includes(k));
 const znackyDveri = new THREE.Group(); znackyDveri.visible = false; scene.add(znackyDveri);
 let rezZap = MAPA.rez && CTI_LS("dam_rez") !== "0", rezVyska = parseFloat(CTI_LS("dam_rez_vyska")) || 1.5;
-let barvySchodu = CTI_LS("dam_barvy_schodu") !== "0";      // Labs: barvy schodů a pater (uživatel 2026-12-13: „na webu vypnout a zapnout“)
-// obrysy míst (uživatel 2026-12-10): každé místo má tenký obrys hran v barvě své skupiny; vybrané místo červený obrys
-// kreslený PŘES zdi (depthTest vypnutý) – jen hrany objektu, žádný kvádr
+let barvySchodu = CTI_LS("dam_barvy_schodu") !== "0";
 const MAT_VYBER = new THREE.LineBasicMaterial({ color: 0xff2020, depthTest: false, transparent: true, toneMapped: false });
-const hrany = new Map();                                   // mesh → EdgesGeometry (sdílená pro obrys i výběr)
+const hrany = new Map();
 function hranyMeshe(m) { if (!hrany.has(m)) hrany.set(m, new THREE.EdgesGeometry(m.geometry, 30)); return hrany.get(m); }
-// jednoduchý obrys (uživatel 2026-12-10: „jen velmi jednoduché“): 12 hran kvádru kolem objektu ve VLASTNÍM natočení objektu
 function obrysObjektu(o) {
   const inv = new THREE.Matrix4().copy(o.matrixWorld).invert(), b = new THREE.Box3(), t = new THREE.Box3();
   o.traverse((m) => { if (m.isMesh) { m.geometry.computeBoundingBox(); t.copy(m.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); b.union(t); } });
@@ -519,9 +487,7 @@ function obrysObjektu(o) {
   return new THREE.EdgesGeometry(new THREE.BoxGeometry(sz.x, sz.y, sz.z)).translate(st.x, st.y, st.z);
 }
 let obrysVyberu = [];
-// patra, kam vedou schody „Schody → N …“ (plochy Barva_patra_N_…; horní patra jsou v modelu odsunutá na sever)
 function cilSchodu(p) { return p.cilPatro ? polozky.filter((q) => new RegExp(`^Barva_patra_${p.cilPatro}_`).test(q.obj.name)) : []; }
-// zaměřit místo; u schodů tak, aby byly vidět schody i patro, do kterého vedou
 function zamerMisto(p) { const cil = cilSchodu(p); if (!cil.length) return zamer(p.box, 2.5);
   const b = p.box.clone(); cil.forEach((q) => b.union(q.box)); zamer(b, 1.1); }
 function zvyrazni(p) {
@@ -529,8 +495,6 @@ function zvyrazni(p) {
   obrysVyberu = [];
   if (!p) return;
   const l = new THREE.LineSegments(p.obrysGeo, MAT_VYBER); l.renderOrder = 999; p.obj.add(l); obrysVyberu.push(l);
-  // schody (uživatel 2026-12-13): „Schody → N …“ ohraničí červeně i patro, do kterého vedou (plochy Barva_patra_N_…),
-  // přesně po obvodu podlahy; kreslí se i při vypnutých barvách pater
   for (const q of cilSchodu(p)) for (const m of q.meshe) {
     const h = new THREE.LineSegments(hranyMeshe(m), MAT_VYBER); h.renderOrder = 999;
     h.matrixAutoUpdate = false; h.matrix.copy(m.matrixWorld); scene.add(h); obrysVyberu.push(h);
@@ -540,11 +504,6 @@ const SKUPINY = MAPA.skupiny, PODSKUPINY = MAPA.podskupiny || [];
 const PALETA = ["#4aa3ff", "#ff9f1c", "#3fd08a", "#d77bff", "#ffe14d", "#4fe0e6", "#b8e05c", "#ff8fc8", "#c9a27a", "#9aa7ff"];
 function skupinaMista(p) { for (const [re, n] of SKUPINY) if (re.test(p.jmeno)) return n; return p.jmeno; }
 
-// ---------- výkon (uživatel 2026-12-13: „na webu se to seká“) ----------
-// Model má ~10 000 samostatných meshí = ~10 000 příkazů pro grafiku na snímek. Sloučení:
-//  1) položky bez popisku, které se mění jen s patrem (stavba, nábytek…; ne dveře, ne barvy schodů) → jeden celek na
-//     (patro, kategorie, základ řezu) a materiál,
-//  2) popsaná místa, dveře a barvy schodů zůstávají samostatně, jen jejich vnitřní meshe se slijí podle materiálu.
 function slijMeshe(meshe, rodic) {
   rodic.updateMatrixWorld(true);
   const inv = rodic.matrixWorld.clone().invert(), skup = new Map();
@@ -562,7 +521,7 @@ function slijMeshe(meshe, rodic) {
       for (const a of attrs) g.setAttribute(a, m.geometry.attributes[a].clone());
       if (m.geometry.index) g.setIndex(m.geometry.index.clone());
       g.applyMatrix4(mat4);
-      if (mat4.determinant() < 0) {                                    // zrcadlený objekt → otočit pořadí vrcholů trojúhelníků
+      if (mat4.determinant() < 0) {
         if (g.index) { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; } }
         else for (const a of attrs) { const at = g.attributes[a], n = at.itemSize, arr = at.array;
           for (let i = 0; i < at.count; i += 3) for (let c = 0; c < n; c++) { const t = arr[(i + 1) * n + c]; arr[(i + 1) * n + c] = arr[(i + 2) * n + c]; arr[(i + 2) * n + c] = t; } }
@@ -570,7 +529,7 @@ function slijMeshe(meshe, rodic) {
       return g;
     });
     const sl = geos.length === 1 ? geos[0] : mergeGeometries(geos, false);
-    if (!sl) { list.forEach((m) => vysledek.push(m)); continue; }            // nejde sloučit → nechat původní
+    if (!sl) { list.forEach((m) => vysledek.push(m)); continue; }
     const nm = new THREE.Mesh(sl, mat); nm.userData.puvodni = mat; rodic.add(nm); vysledek.push(nm);
     for (const m of list) m.parent && m.parent.remove(m);
   }
@@ -618,25 +577,21 @@ new GLTFLoader().load(MAPA.slozka + MAPA.model + "?v=" + Date.now(), (gltf) => {
     o.children.forEach(projdi);
   };
   projdi(gltf.scene);
-  // barvy pater a schodů leží těsně na podlaze/schodech → kreslit je o kousek „blíž“, ať nebliká (uživatel 2026-12-13)
   for (const p of polozky) if (p.prepinac === "barvy_schodu") for (const m of p.meshe) {
     const c = m.userData.puvodni.clone(); c.polygonOffset = true; c.polygonOffsetFactor = -2; c.polygonOffsetUnits = -4;
     m.userData.puvodni = m.material = c;
   }
-  if (polozky.some((p) => p.prepinac === "barvy_schodu")) {           // vypínač jen u modelu, který barvy má (Labs)
+  if (polozky.some((p) => p.prepinac === "barvy_schodu")) {
     const r = document.getElementById("barvySchoduRadek"), c = document.getElementById("barvySchodu");
     r.style.display = ""; c.checked = barvySchodu;
     c.addEventListener("change", () => { barvySchodu = c.checked; ZMENA_LS("dam_barvy_schodu", barvySchodu ? "1" : "0"); pouzij(); });
   }
-  document.getElementById("legenda").innerHTML = "";        // značky dveří jen u popsaných míst (barva skupiny) – viz níž
+  document.getElementById("legenda").innerHTML = "";
   for (const p of polozky) if (!(p.kategorie in BARVY)) { BARVY[p.kategorie] = "#cccccc"; zapnuteKat.add(p.kategorie);
     materialKat[p.kategorie] = new THREE.MeshStandardMaterial({ color: "#cccccc", roughness: 0.85 }); }
-  // skupiny a barvy míst + obrys hran v barvě skupiny (zakrývají ho zdi, jako normální hrany)
   const pojm = polozky.filter((p) => p.pojm);
-  // schody (uživatel 2026-12-13): v seznamu jen „Schody 1…N“ popořadě; číslo patra z popisku „Schody → N …“ zůstává v p.cilPatro
   const schody = pojm.filter((p) => /^schody\s*→\s*\d+/i.test(p.jmeno));
   schody.forEach((p) => { p.puvodniJmeno = p.jmeno; p.cilPatro = +/→\s*(\d+)/.exec(p.jmeno)[1]; });
-  // uživatel 2026-12-13: schody do stejného patra stejné číslo + písmeno (Schody 7a, 7b) – je vidět, že vedou na stejné místo
   schody.sort((a, b) => a.cilPatro - b.cilPatro || a.box.min.x - b.box.min.x);
   const cile = [...new Set(schody.map((p) => p.cilPatro))];
   schody.forEach((p) => {
@@ -651,7 +606,6 @@ new GLTFLoader().load(MAPA.slozka + MAPA.model + "?v=" + Date.now(), (gltf) => {
   [...new Set(pojm.map((p) => p.skupina))].sort((a, b) => a.localeCompare(b, "cs"))
     .forEach((k, i) => pojm.filter((p) => p.skupina === k).forEach((p) => { p.barva = PALETA[i % PALETA.length]; }));
   gltf.scene.updateMatrixWorld(true);
-  // podlaha patra pro řez: bunkr – nejvyšší barevná plocha patra (Barva_patra_*) pod objektem; přehrada – všechna patra v 0
   const podlahy = polozky.filter((q) => /^Barva_patra_/.test(q.obj.name)).map((q) => q.box);
   for (const p of polozky) {
     const st = p.box.getCenter(new THREE.Vector3()); let z = 0;
@@ -663,8 +617,6 @@ new GLTFLoader().load(MAPA.slozka + MAPA.model + "?v=" + Date.now(), (gltf) => {
   const geo = new THREE.BoxGeometry(1, 1, 1);
   for (const p of pojm) {
     p.obrysGeo = obrysObjektu(p.obj);
-    // trvalý barevný rámeček zrušen (uživatel 2026-12-11: malá místa „svítí označeně i bez označení“) – rámeček jen u vybraného
-    // značka v pohledu Shora (půdorys): obdélník v barvě skupiny, jen pro popsaná místa
     const b = p.box, sz = b.getSize(new THREE.Vector3()), st = b.getCenter(new THREE.Vector3());
     const z = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: p.barva, depthTest: false, transparent: true, opacity: 0.9 }));
     z.scale.set(Math.max(sz.x, 0.45), 0.02, Math.max(sz.z, 0.45)); z.position.set(st.x, 0, st.z); z.renderOrder = 10;
@@ -681,7 +633,6 @@ new GLTFLoader().load(MAPA.slozka + MAPA.model + "?v=" + Date.now(), (gltf) => {
   console.error(err);
 });
 
-// ---------- panel ----------
 function radek(rodic, text, barva, zapnuto, pocet, zmena) {
   const l = document.createElement("label"); l.className = "radek";
   const i = document.createElement("input"); i.type = "checkbox"; i.checked = zapnuto;
@@ -697,7 +648,7 @@ const checkKat = {};
 function postavPanel() {
   const ep = document.getElementById("patra");
   for (const pt of PATRA) {
-    const r = document.createElement("div"); r.className = "radekPatra";            // uživatel 2026-12-13: Focus se překrývalo
+    const r = document.createElement("div"); r.className = "radekPatra";
     ep.appendChild(r);
     radek(r, T(pt), null, true, polozky.filter((p) => p.patro === pt && p.pojm).length || "", (z) => { z ? zapnutaPatra.add(pt) : zapnutaPatra.delete(pt); pouzij(); });
     const b = document.createElement("button"); b.className = "tl"; b.textContent = T("Zaměřit");
@@ -709,18 +660,15 @@ function postavPanel() {
   document.getElementById("hledat").addEventListener("input", pouzij);
   const pr = document.getElementById("pruhledne"); pr.checked = pruhledne;
   pr.addEventListener("change", () => { pruhledne = pr.checked; ZMENA_LS("dam_pruhledne", pruhledne ? "1" : "0"); pouzij(); });
-  // uživatel 2026-12-13: možnost schovat v seznamu počet fotek a patro
   const ds = document.getElementById("detailySeznamu"), sez = document.getElementById("seznam");
   ds.checked = CTI_LS("dam_detaily_seznamu") !== "0"; sez.classList.toggle("bezDetailu", !ds.checked);
   ds.addEventListener("change", () => { ZMENA_LS("dam_detaily_seznamu", ds.checked ? "1" : "0"); sez.classList.toggle("bezDetailu", !ds.checked); });
 }
 
-// zpětná vazba (uživatel 2026-12-13: „šel bych s tím GitHub issue“) – tlačítko otevře předvyplněné hlášení na GitHubu.
-// Po založení repozitáře sem doplnit „uživatel/repozitář“; dokud je prázdné, tlačítka Nahlásit chybu se neukazují.
 const HLASENI_REPO = "Gitmantan/active-matter-maps";
 function odkazHlaseni(p) {
   const c = aktivni.position, t = controls.target, f = (v) => [v.x, v.y, v.z].map((n) => n.toFixed(1)).join(", ");
-  const mapaEn = EN[MAPA.nadpis].replace(" – map", "");                // hlášení na GitHubu vždy anglicky (veřejné)
+  const mapaEn = EN[MAPA.nadpis].replace(" – map", "");
   const nazev = p ? `[${mapaEn}] ${p.jmeno}: ` : `[${mapaEn}] `;
   const telo = ["**What is wrong:**", "", "", "**What it should be (or a link to a screenshot):**", "", "", "---",
     `Map: ${mapaEn}`, p ? `Place: ${p.jmeno} (${p.obj.name})` : "Place: –", p ? `Floor: ${EN[p.patro] || p.patro}` : null,
@@ -732,19 +680,17 @@ document.querySelectorAll(".hlasit").forEach((a) => {
   a.addEventListener("click", () => { a.href = odkazHlaseni(a.id === "infoHlasit" ? vybrana : null); });
 });
 
-// ---------- světlo: jas (expozice) a stínování (síla světla od kamery proti rozptýlenému) ----------
 const hemi = scene.children.find((o) => o.isHemisphereLight);
 function svetlo(jas, stiny) {
   renderer.toneMappingExposure = jas;
   odKamery.intensity = odKamery2.intensity = 1.3 * stiny;
-  hemi.intensity = 1.0 + 0.6 * (1 - Math.min(stiny, 1));                 // méně stínování = víc rozptýleného světla
+  hemi.intensity = 1.0 + 0.6 * (1 - Math.min(stiny, 1));
   document.getElementById("jasH").textContent = Math.round(jas * 100) + " %";
   document.getElementById("stinyH").textContent = Math.round(stiny * 100) + " %";
   ZMENA_LS("dam_jas_v2", jas); ZMENA_LS("dam_stiny_v2", stiny);
 }
 {
   const j = document.getElementById("jas"), st = document.getElementById("stiny");
-  // výchozí světlo (uživatel 2026-12-10: „vše strašně světlé“) – tmavší, víc stínování, aby objekty vynikly
   const J0 = 0.72, S0 = 1.5;
   j.value = parseFloat(CTI_LS("dam_jas_v2")) || J0; st.value = CTI_LS("dam_stiny_v2") !== null ? parseFloat(CTI_LS("dam_stiny_v2")) : S0;
   const zmena = () => svetlo(parseFloat(j.value), parseFloat(st.value));
@@ -753,8 +699,7 @@ function svetlo(jas, stiny) {
   zmena();
 }
 
-// ---------- filtr ----------
-function prekryv(mat) {                    // kopie materiálu kreslená přes ostatní (dveře pod nadpražím v pohledu shora)
+function prekryv(mat) {
   if (!mat.userData.prekryv) { const c = mat.clone(); c.depthTest = false; mat.userData.prekryv = c; }
   return mat.userData.prekryv;
 }
@@ -764,18 +709,18 @@ function pouzij() {
   const seznam = document.getElementById("seznam"); seznam.innerHTML = "";
   const radit = [];
   for (const p of polozky) {
-    const okFiltr = zapnutaPatra.has(p.patro) && (!p.pojm || zapnuteKat.has(p.kategorie));   // kategorie filtrují jen popsaná místa
-    const stavba = !p.pojm;                                                     // hledání kulisu neskrývá (zůstane kontext)
+    const okFiltr = zapnutaPatra.has(p.patro) && (!p.pojm || zapnuteKat.has(p.kategorie));
+    const stavba = !p.pojm;
     const okHledani = !q || stavba || p.jmeno.toLowerCase().includes(q) || p.asset.toLowerCase().includes(q) || p.kategorie.includes(q);
     const ok = okFiltr && okHledani;
-    p.obj.visible = (ok || pruhledne) && !(p.prepinac === "barvy_schodu" && !barvySchodu);   // vypínač barev schodů a pater
+    p.obj.visible = (ok || pruhledne) && !(p.prepinac === "barvy_schodu" && !barvySchodu);
     const rez = rezimKam !== "3d" && rezZap;
     const navrch = ok && rezimKam === "shora" && p.kategorie === "dveře" && !rez;
     if (p.znacka) p.znacka.visible = ok;
     for (const m of p.meshe) {
       const mat = !ok ? duch : (rezim === "kategorie" ? materialKat[p.kategorie] : m.userData.puvodni);
       const fin = navrch ? prekryv(mat) : mat;
-      m.material = rez ? klipMat(fin, p.zaklad || 0, p.kategorie !== "stavba") : fin;   // stavba podle výšky, assety pevně 2,8 m m.renderOrder = navrch ? 5 : 0;
+      m.material = rez ? klipMat(fin, p.zaklad || 0, p.kategorie !== "stavba") : fin;
     }
     if (ok && vybratelna(p)) radit.push(p);
   }
@@ -784,8 +729,6 @@ function pouzij() {
   znackyDveri.visible = rez; znackyDveri.children.forEach((z) => { z.position.y = (z.userData.polozka.zaklad || 0) + rezVyska - 0.02; });
   vykres.visible = rez && !!vykres.material.map; vykres.position.y = rezVyska - 0.01;
   document.getElementById("rezLista").classList.toggle("ukaz", rezimKam !== "3d" && MAPA.rez);
-  // seznam míst: související místa pod jedním nadpisem a jednou barvou (uživatel 2026-12-10: Fuse Block, Actuator Board Doors,
-  // West Storage Doors); stejný název víckrát → také skupina (nadpis v množném čísle u „Door“)
   const skup = new Map();
   for (const p of radit) { const k = p.skupina; if (!skup.has(k)) skup.set(k, []); skup.get(k).push(p); }
   const frag = document.createDocumentFragment();
@@ -796,7 +739,6 @@ function pouzij() {
     d.addEventListener("click", () => { vyber(p); zamerMisto(p); });
     p.li = d; return d;
   };
-  // uživatel 2026-12-12: rozbalovací skupiny nahoře, samostatná místa (bez rozbalení) až pod nimi
   const samostatne = [];
   for (const [jm, ps] of [...skup].sort((a, b) => a[0].localeCompare(b[0], "cs"))) {
     if (ps.length === 1 && ps[0].jmeno === jm) { samostatne.push([jm, ps[0]]); continue; }
@@ -807,7 +749,6 @@ function pouzij() {
     const telo = document.createElement("div"); telo.style.display = zavreneSkup.has(jm) ? "none" : "";
     const pocty = {}; ps.forEach((p) => { pocty[p.jmeno] = (pocty[p.jmeno] || 0) + 1; });
     const cit = {}, text = (p) => { cit[p.jmeno] = (cit[p.jmeno] || 0) + 1; return pocty[p.jmeno] > 1 ? `${p.jmeno} ${cit[p.jmeno]}` : p.jmeno; };
-    // podskupiny (uživatel 2026-12-12): místo pod jiným místem stejného jména, nebo pod podnadpisem (např. KBG-MN v Safe)
     const pod = (p) => { for (const [re, n] of PODSKUPINY) if (re.test(p.jmeno) && n !== p.jmeno) return n; return null; };
     const deti = new Map(); ps.forEach((p) => { const n = pod(p); if (n) { if (!deti.has(n)) deti.set(n, []); deti.get(n).push(p); } });
     const hlavni = ps.filter((p) => !pod(p));
@@ -836,7 +777,6 @@ function pouzij() {
   seznam.appendChild(frag);
 }
 
-// ---------- výběr a kamera ----------
 function vyber(p) {
   vybrana = p;
   document.querySelectorAll(".polozka.vybrana").forEach((e) => e.classList.remove("vybrana"));
@@ -846,8 +786,7 @@ function vyber(p) {
   document.getElementById("infoJmeno").textContent = p.jmeno;
   document.getElementById("infoPatro").textContent = T(p.patro);
   const f = document.getElementById("infoFoto"); f.innerHTML = "";
-  // fotky (uživatel 2026-12-11): malé čtvercové náhledy po 3, klik = velká galerie se šipkami a popiskem (název souboru)
-  const fotky = p.obrazky.map((o) => ({ src: MAPA.slozka + "obrazky/" + o.split("/").map(encodeURIComponent).join("/"),
+  const fotky = p.obrazky.map((o) => ({ src: MAPA.slozka + CESTY.obrazky + o.split("/").map(encodeURIComponent).join("/"),
     popis: o.includes("/") ? o.split("/").pop().replace(/\.[^.]+$/, "").replace(/_/g, " ") : "" }));
   document.getElementById("infoFotoPocet").textContent = fotky.length ? (JAZYK === "en" ? `Photos (${fotky.length}) – click to enlarge` : `Fotky (${fotky.length}) – klikni pro zvětšení`) : "";
   fotky.forEach((ft, k) => {
@@ -857,14 +796,13 @@ function vyber(p) {
     fig.onclick = () => otevriLupu(fotky, k); f.appendChild(fig);
   });
   document.getElementById("info").style.display = "block";
-  // popisek místa (uživatel 2026-12-13): text ze souboru popis.txt ve složce fotek místa (obrazky/<popisek>/popis.txt)
   const pp = document.getElementById("infoPopis"), pz = document.getElementById("infoPoznamka"); pp.textContent = ""; pz.classList.remove("ukaz");
   const slozka = (p.obrazky.find((o) => o.includes("/")) || "").split("/")[0] || p.puvodniJmeno || p.jmeno;
-  fetch(MAPA.slozka + "obrazky/" + encodeURIComponent(slozka) + "/popis.txt", { cache: "no-cache" })
+  fetch(MAPA.slozka + CESTY.obrazky + encodeURIComponent(slozka) + "/" + CESTY.popis, { cache: "no-cache" })
     .then((r) => (r.ok ? r.text() : "")).then((t) => { if (vybrana === p) { pp.textContent = t.replace(/^\uFEFF/, "").trim(); pz.classList.toggle("ukaz", !!pp.textContent); } })
     .catch(() => {});
   const nz = document.getElementById("infoNajdes"), ns = document.getElementById("infoNajdesSeznam"); ns.innerHTML = ""; nz.classList.remove("ukaz");
-  fetch(MAPA.slozka + "obrazky/" + encodeURIComponent(slozka) + "/co_najdes.txt", { cache: "no-cache" })
+  fetch(MAPA.slozka + CESTY.obrazky + encodeURIComponent(slozka) + "/" + CESTY.najdes, { cache: "no-cache" })
     .then((r) => (r.ok ? r.text() : "")).then((t) => {
       if (vybrana !== p) return;
       const radky = t.replace(/^\uFEFF/, "").split(/\r?\n/).map((r) => r.replace(/^\s*[-–•*]\s*/, "").trim()).filter(Boolean);
@@ -882,7 +820,6 @@ function zamer(box, faktor) {
   const smer = aktivni.position.clone().sub(controls.target).normalize();
   if (smer.lengthSq() < 0.5 || !isFinite(smer.x)) smer.set(-0.5, 0.8, 0.6).normalize();
   if (aktivni === camera) {
-    // aspoň 35 m a víc shora (mimo stropy jednotek; červený rámeček je vidět skrz) – u malých věcí za zdí kamera nezajede do zdi (uživatel 2026-12-10)
     const vzd = Math.max(r * faktor / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)), 35);
     if (smer.y < 0.75) { smer.y = 0.75; smer.normalize(); }
     animace = { od: camera.position.clone(), doP: stred.clone().add(smer.multiplyScalar(vzd)), odT: controls.target.clone(), doT: stred,
@@ -907,7 +844,7 @@ function kamera(m) {
     const phi = m === "25d" ? NAKLON_25D : 0.0001;
     aktivni = ortho; controls.object = ortho;
     controls.minPolarAngle = phi; controls.maxPolarAngle = phi;
-    ortho.position.copy(t).add(new THREE.Vector3().setFromSpherical(new THREE.Spherical(800, phi, 0)));   // sever nahoře jako 2D mapa
+    ortho.position.copy(t).add(new THREE.Vector3().setFromSpherical(new THREE.Spherical(800, phi, 0)));
     ortho.zoom = Math.min(Math.max(2 * H0 / viditelna, 0.2), 40); ortho.updateProjectionMatrix();
     controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
   }
@@ -924,7 +861,6 @@ document.querySelectorAll("#kamera .tl").forEach((b) => b.addEventListener("clic
     ZMENA_LS("dam_rez_vyska", rezVyska); pouzij(); });
 }
 
-// klik = výběr, dvojklik = přiblížit
 const ray = new THREE.Raycaster(), mys = new THREE.Vector2();
 let dolu = null;
 renderer.domElement.addEventListener("pointerdown", (e) => { dolu = [e.clientX, e.clientY]; });
@@ -933,8 +869,8 @@ function trefa(e) {
   mys.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(mys, aktivni);
   const kandidati = [];
-  for (const p of polozky) if (p.obj.visible) for (const m of p.meshe) if (m.material !== duch) kandidati.push(m);   // stavba zakrývá
-  const rez = znackyDveri.visible;                                             // řez zapnutý
+  for (const p of polozky) if (p.obj.visible) for (const m of p.meshe) if (m.material !== duch) kandidati.push(m);
+  const rez = znackyDveri.visible;
   if (rez) for (const z of znackyDveri.children) if (z.visible) kandidati.push(z);
   const h = ray.intersectObjects(kandidati, false)
     .filter((x) => { const q = x.object.userData.polozka || {};
@@ -972,7 +908,6 @@ document.addEventListener("keydown", (e) => { if (!document.getElementById("lupa
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("lupa").classList.remove("ukaz"); });
 document.getElementById("prepnout").onclick = () => document.getElementById("panel").classList.toggle("skryty");
 
-// ---------- smyčka ----------
 renderer.setAnimationLoop(() => {
   let zmena = false;
   if (animace) { zmena = true;
@@ -982,27 +917,23 @@ renderer.setAnimationLoop(() => {
     if (aktivni === ortho) { ortho.zoom = animace.odZ + (animace.doZ - animace.odZ) * k; ortho.updateProjectionMatrix(); }
     if (animace.t >= 1) animace = null;
   }
-  // přesnost hloubky podle vzdálenosti kamery (uživatel 2026-12-13: barvy pater a schodů z dálky problikávaly) –
-  // blízká rovina roste se vzdáleností, jinak se plochy 4 mm nad podlahou „perou“ s podlahou
   if (aktivni === camera) { const n = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) / 150, 0.05, 5);
     if (Math.abs(n - camera.near) > 0.002) { camera.near = n; camera.updateProjectionMatrix(); } }
-  if (controls.update()) zmena = true;                                         // tlumený pohyb kamery doběhne
+  if (controls.update()) zmena = true;
   if (!zmena && kreslit <= 0) return;
   kreslit = Math.max(0, kreslit - 1);
   renderer.render(scene, aktivni);
   kresliMapu();
 });
-// ---------- 2D minimapa (obrázek 2D mapy z modelu, všechna patra vedle sebe) ----------
-// souřadnice: three.js (X, Y, Z) = Blender (x, z, −y); pixel mapy = ((x − X0)·S, (Y1 − y)·S)
 const mapaC = document.getElementById("mapaC"), mctx = mapaC.getContext("2d");
 const mapaImg = new Image(); let prevod = null, vyrez = null, mapaVelka = CTI_LS("dam_mapa_velka") === "1";
 mapaImg.addEventListener("load", () => { pripravVykres(mapaImg, prevod); pouzij(); });
-fetch(MAPA.slozka + "mapa.json?v=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { prevod = j; mapaImg.src = MAPA.slozka + "mapa.png?v=" + Date.now(); }).catch(() => {
+fetch(MAPA.slozka + CESTY.mapaJson + "?v=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => { prevod = j; mapaImg.src = MAPA.slozka + CESTY.mapaPng + "?v=" + Date.now(); }).catch(() => {
   document.getElementById("mapa").style.display = "none"; });
 function mapaRozmer() {
   if (!vyrez) return;
   const maxW = mapaVelka ? Math.min(560, kontejner.clientWidth - 40) : Math.min(300, kontejner.clientWidth - 40);
-  const maxH = mapaVelka ? Math.min(560, kontejner.clientHeight - 140) : Math.min(260, kontejner.clientHeight - 140);   // vysoká mapa (bunker)
+  const maxH = mapaVelka ? Math.min(560, kontejner.clientHeight - 140) : Math.min(260, kontejner.clientHeight - 140);
   const k = Math.min(maxW / vyrez.w, maxH / vyrez.h); mapaC.width = Math.round(vyrez.w * k); mapaC.height = Math.round(vyrez.h * k); vyrez.k = k;
 }
 function naMapu(x, y) { return [((x - prevod.X0) * prevod.PX_NA_M - vyrez.x) * vyrez.k, ((prevod.Y1 - y) * prevod.PX_NA_M - vyrez.y) * vyrez.k]; }
@@ -1010,7 +941,7 @@ function zMapy(px, py) { return [(px / vyrez.k + vyrez.x) / prevod.PX_NA_M + pre
 function pripravMapu() {
   if (!prevod || !mapaImg.complete || !mapaImg.naturalWidth || !polozky.length || vyrez) return;
   const b = new THREE.Box3(); polozky.forEach((p) => b.union(p.box));
-  const x0 = b.min.x - 4, x1 = b.max.x + 4, y0 = -b.max.z - 4, y1 = -b.min.z + 4;       // Blender y = −Z
+  const x0 = b.min.x - 4, x1 = b.max.x + 4, y0 = -b.max.z - 4, y1 = -b.min.z + 4;
   vyrez = { x: (x0 - prevod.X0) * prevod.PX_NA_M, y: (prevod.Y1 - y1) * prevod.PX_NA_M, w: (x1 - x0) * prevod.PX_NA_M, h: (y1 - y0) * prevod.PX_NA_M };
   for (const p of polozky) { const c = p.box.getCenter(new THREE.Vector3()); p.mx = c.x; p.my = -c.z; }
   mapaRozmer();
@@ -1021,12 +952,12 @@ function kresliMapu() {
   mctx.clearRect(0, 0, mapaC.width, mapaC.height);
   mctx.globalAlpha = 0.85; mctx.drawImage(mapaImg, vyrez.x, vyrez.y, vyrez.w, vyrez.h, 0, 0, mapaC.width, mapaC.height); mctx.globalAlpha = 1;
   mctx.font = "bold 11px system-ui";
-  for (const pt of PATRA) {                                                   // popisky pater
+  for (const pt of PATRA) {
     const ps = polozky.filter((p) => p.patro === pt); if (!ps.length) continue;
     const [u, v] = naMapu(Math.min(...ps.map((p) => p.mx)), Math.max(...ps.map((p) => p.my)));
     mctx.fillStyle = "#1b1b1b"; mctx.fillText(pt, u + 3, v + 13); mctx.fillStyle = "#f0b429"; mctx.fillText(pt, u + 2, v + 12);
   }
-  for (const p of polozky) {                                                  // objekty, které prošly filtrem (bez stavby)
+  for (const p of polozky) {
     if (!vybratelna(p) || !p.obj.visible || p.meshe[0]?.material === duch) continue;
     if (!zapnutaPatra.has(p.patro) || !zapnuteKat.has(p.kategorie)) continue;
     const [u, v] = naMapu(p.mx, p.my);
@@ -1034,7 +965,7 @@ function kresliMapu() {
   }
   if (vybrana) { const [u, v] = naMapu(vybrana.mx, vybrana.my);
     mctx.strokeStyle = "#ff2020"; mctx.lineWidth = 2.5; mctx.beginPath(); mctx.arc(u, v, 7, 0, 7); mctx.stroke(); }
-  const t = controls.target, c = aktivni.position;                             // kamera: cíl + směr pohledu
+  const t = controls.target, c = aktivni.position;
   const [tu, tv] = naMapu(t.x, -t.z);
   let dx = t.x - c.x, dy = -(t.z - c.z); const d = Math.hypot(dx, dy);
   mctx.strokeStyle = "#ffffff"; mctx.lineWidth = 2; mctx.beginPath(); mctx.arc(tu, tv, 5, 0, 7); mctx.stroke();
