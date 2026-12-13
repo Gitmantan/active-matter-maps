@@ -1,6 +1,10 @@
 # Active Matter Maps
 
-Fan-made interactive 3D maps for the game Active Matter (currently the Dam and the Bunker).
+## ▶ [Open the map](https://gitmantan.github.io/active-matter-maps/)
+
+Direct links: [Dam](https://gitmantan.github.io/active-matter-maps/#dam) · [Bunker](https://gitmantan.github.io/active-matter-maps/#bunker)
+
+Fan-made interactive 3D maps for the game Active Matter (currently the Dam and the Bunker). Nothing to download or install – it runs in your web browser, on PC or phone.
 
 Each map shows places with photos and notes.
 
